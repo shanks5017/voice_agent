@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Agent</title>
+    <link rel="stylesheet" href="/static/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+<div class="app-container">
+
+    <!-- ── Header ── -->
+    <header class="app-header">
+        <div class="branding">
+            <div class="voice-orb" id="voice-orb">
+                <div class="orb-ring r1"></div>
+                <div class="orb-ring r2"></div>
+                <div class="orb-ring r3"></div>
+                <svg class="orb-icon" width="16" height="16" viewBox="0 0 24 24" fill="none"
+                     stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="22"/>
+                </svg>
+            </div>
+            <span class="brand-name">Voice Agent</span>
+            <div class="status-pill" id="status-pill">
+                <div class="pulse-dot" id="pulse-dot"></div>
+                <span id="connection-status">Ready</span>
+            </div>
+        </div>
+        <div class="controls">
+            <button id="start-session-btn" class="control-btn primary">Start</button>
+            <button id="mic-toggle-btn" class="control-btn">Mic ON</button>
+            <button id="stop-session-btn" class="control-btn danger">Stop</button>
+        </div>
+    </header>
+
+    <!-- ── Body: Chat + Sidebar ── -->
+    <div class="body-layout">
+
+        <!-- Chat panel -->
+        <main class="chat-panel">
+            <div class="chat-container" id="chat-container">
+                <div class="welcome-state" id="welcome-state">
+                    <div class="welcome-icon">
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none"
+                             stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
+                            <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                            <line x1="12" y1="19" x2="12" y2="22"/>
+                        </svg>
+                    </div>
+                    <p class="welcome-title">Click <strong>Start</strong> to begin</p>
+                    <p class="welcome-sub">Speak naturally or type a message</p>
+                </div>
+            </div>
+
+            <!-- Voice visualizer bar (shown when agent is speaking) -->
+            <div class="voice-visualizer" id="voice-visualizer">
+                <div class="vv-label">Agent speaking</div>
+                <div class="vv-bars">
+                    <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+                    <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+                    <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+                    <div class="vv-bar"></div><div class="vv-bar"></div><div class="vv-bar"></div>
+                </div>
+            </div>
+
+            <div class="input-area">
+                <form id="chat-form">
+                    <input type="text" id="chat-input" placeholder="Type a message or just speak…" autocomplete="off">
+                    <button type="submit" class="send-btn">↵</button>
+                </form>
+            </div>
+        </main>
+
+        <!-- Sidebar: file browser -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-header">
+                <span class="sidebar-title">File Context</span>
+                <button class="sidebar-refresh" id="sidebar-refresh" title="Refresh">↺</button>
+            </div>
+
+            <!-- Active file card -->
+            <div class="active-file-card" id="active-file-card" style="display:none">
+                <div class="afc-label">Active File</div>
+                <div class="afc-path" id="active-file-path"></div>
+                <button class="afc-use-btn" id="afc-use-btn">Analyse this →</button>
+            </div>
+
+            <!-- Open tabs -->
+            <div class="sidebar-section">
+                <div class="sidebar-section-title">Open Tabs</div>
+                <div class="sidebar-list" id="open-tabs-list">
+                    <span class="sidebar-empty">No tabs detected</span>
+                </div>
+            </div>
+
+            <!-- Directory browser -->
+            <div class="sidebar-section sidebar-browser">
+                <div class="sidebar-section-title">Browse Directories</div>
+                <div class="browser-nav">
+                    <button class="browser-up" id="browser-up" title="Go up">↑</button>
+                    <div class="browser-path" id="browser-path">—</div>
+                </div>
+                <div class="sidebar-list browser-list" id="browser-list">
+                    <span class="sidebar-empty">Select a drive to browse</span>
+                </div>
+            </div>
+        </aside>
+    </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
